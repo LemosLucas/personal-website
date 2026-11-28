@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://lemosl.com.br/sitemap-index.xml
+Sitemap: https://lemosl.com.br/sitemap-0.xml

@@ -1,6 +1,5 @@
 ---
 import OnePageLayout from "../layouts/OnePageLayout.astro";
-import Card from "../components/Card/index.astro";
 import IntroCard from "../components/IntroCard.astro";
 import ContactsCard from "../components/ContactsCard.astro";
 import TimeZone from "../components/TimeZoneCard.astro";
@@ -11,7 +10,7 @@ import Credits from "../components/Credits.astro";
 ---
 
 <script>
-  import { stagger, spring, timeline, type TimelineDefinition } from "motion";
+  import { animate, stagger, type AnimationSequence } from "motion";
   const cards = document.querySelectorAll(".card");
 
   const sequence = [
@@ -27,12 +26,15 @@ import Credits from "../components/Credits.astro";
         at: "-0.1",
         duration: 0.4,
         delay: stagger(0.3),
-        easing: spring({ velocity: 100, stiffness: 50, damping: 10 }),
+        type: "spring",
+        velocity: 100,
+        stiffness: 50,
+        damping: 10,
       },
     ],
   ];
 
-  timeline(sequence as TimelineDefinition);
+  animate(sequence as AnimationSequence);
 </script>
 
 <OnePageLayout>

@@ -8,7 +8,11 @@ const rightChveron: HTMLButtonElement | null = document.querySelector(
   "button.right-chevron"
 );
 
-const nbOfExperiences = Number(maxExpIndexEl?.dataset.maxExpIndex);
+if (!maxExpIndexEl || !leftChveron || !rightChveron) {
+  throw new Error("Experience carousel elements are missing");
+}
+
+const nbOfExperiences = Number(maxExpIndexEl.dataset.maxExpIndex);
 let currentExperienceIndex = 0; // Used to scroll through the experiences
 let largestExpContent = -1; // Used to determine the min-height of the Experience section when the content is getting smaller
 
@@ -19,7 +23,7 @@ The intention of "resize" is to adapt the Experience Card when the width changes
 */ 
 let screenWidth = document.body.getClientRects()[0].width; 
 
-rightChveron?.addEventListener("click", () => {
+rightChveron.addEventListener("click", () => {
   if (currentExperienceIndex + 1 >= nbOfExperiences) return;
 
   // Hide current exp
@@ -41,7 +45,7 @@ rightChveron?.addEventListener("click", () => {
   updateLargestExpSection();
 });
 
-leftChveron?.addEventListener("click", () => {
+leftChveron.addEventListener("click", () => {
   if (currentExperienceIndex - 1 < 0) return;
   // Hide current exp
   hideExp(currentExperienceIndex);

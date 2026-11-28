@@ -20,7 +20,7 @@ const { posts } = Astro.props;
           <PostEntry
             title={post.data.title}
             date={post.data.date}
-            url={post.slug}
+            url={post.id}
           />
         </li>
       ))

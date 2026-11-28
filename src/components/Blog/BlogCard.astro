@@ -21,7 +21,7 @@ const blogEntries = (await getCollection("posts"))
     {blogEntries.map(blogEntry => (
       <PostEntry
         title={blogEntry.data.title}
-        url={blogEntry.slug}
+        url={blogEntry.id}
         date={blogEntry.data.date}
       />
     ))}

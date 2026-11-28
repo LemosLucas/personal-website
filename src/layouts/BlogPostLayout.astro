@@ -1,14 +1,15 @@
 ---
 import Head from "./HeadSkeleton.astro";
-import type { MarkdownLayoutProps } from "astro";
 import { longDateFormatter } from "../lib/helpers";
 
-type Props = MarkdownLayoutProps<{
-  title: string;
-  description: string;
-  date: string;
-  minutesRead: string; // Comes from "remark-reading-time.mjs" plugin
-}>;
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    date: Date | string;
+    minutesRead: string; // Comes from "remark-reading-time.mjs" plugin
+  };
+}
 
 const { frontmatter } = Astro.props;
 ---

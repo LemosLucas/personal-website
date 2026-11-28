@@ -1,6 +1,12 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import BlogPage from "../../components/Blog/BlogPage.astro";
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("posts");
+  return entries.map((entry) => ({ params: { slug: entry.id } }));
+}
 
 const { slug } = Astro.params;
 
@@ -12,17 +18,23 @@ const blogEntries = (await getCollection("posts")).sort(
     blogEntryB.data.date.getTime() - blogEntryA.data.date.getTime()
 );
 
-const entry = blogEntries.find((entry) => entry.slug === slug);
+const entry = blogEntries.find((entry) => entry.id === slug);
 if (entry === undefined) {
   return Astro.redirect("/404");
 }
-const { Content } = await entry.render();
+const { Content, remarkPluginFrontmatter } = await render(entry);
+const minutesRead =
+  typeof remarkPluginFrontmatter.minutesRead === "string"
+    ? remarkPluginFrontmatter.minutesRead
+    : "";
 ---
 
-<>
+<BlogPostLayout
+  frontmatter={{ ...entry.data, minutesRead }}
+>
   <Content />
   <hr class="border-slate-200 border-dashed" />
   <aside class="max-w-3xl mx-auto p-8 text-slate-200">
     <BlogPage posts={blogEntries} />
   </aside>
-</>
+</BlogPostLayout>

@@ -14,11 +14,10 @@ function updateFormatTime() {
   if (newScreenWidth == screenWidth) return;
   screenWidth = newScreenWidth;
 
-  const timeListEl = document.querySelectorAll("[data-date]");
-  if (!timeListEl) return;
+  const timeListEl = document.querySelectorAll<HTMLElement>("[data-date]");
 
   timeListEl.forEach((timeEl) => {
-    const isoDate = timeEl?.dataset.date;
+    const isoDate = timeEl.dataset.date;
     if (!isoDate) return;
 
     const formattedDate = getDataFormatterBasedOnScreen().format(

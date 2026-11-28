@@ -1,19 +1,24 @@
 // uno.config.ts
-import { defineConfig, presetUno, presetTypography, presetWebFonts } from "unocss";
+import {
+  defineConfig,
+  presetTypography,
+  presetWind3,
+  type PresetWind3Theme,
+} from "unocss";
 
-export default defineConfig({
+export default defineConfig<PresetWind3Theme>({
   theme: {
     boxShadow: {
       custom: `2px 2px theme("colors.primary.500")`,
       "custom-hover": `1px 1px theme("colors.primary.500")`,
     },
     fontFamily: {
-      sans: ["CabinetGrotesk", "Satoshi"],
+      sans: "CabinetGrotesk, Satoshi, sans-serif",
     },
-    gridTemplateRows: {
+    gridTemplateRow: {
       "auto-250": "repeat(auto-fill, 250px)",
     },
-    gridTemplateColumns: {
+    gridTemplateColumn: {
       "4-minmax": "repeat(4, minmax(150px, 1fr))",
     },
     colors: {
@@ -55,15 +60,8 @@ export default defineConfig({
     },
   },
   presets: [
-    presetUno(),
-    presetWebFonts({
-      provider: "fontshare",
-      fonts: {
-        sans: ["Cabinet Grotesk", "Satoshi"],
-        serif: "Zodiak",
-      },
-    }),
-    presetTypography({
+    presetWind3(),
+    presetTypography<PresetWind3Theme>({
       cssExtend: {
         "p": {
           "text-align":"justify"
