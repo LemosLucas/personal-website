@@ -19,20 +19,9 @@ const { colSpan, rowSpan } = Astro.props;
 ---
 
 <style>
-  .hide {
-    display: none;
-    position: absolute;
-  }
-
-  .show {
-    display: block;
-    position: static;
-  }
-  .disabled-button {
+  [data-experience-nav]:disabled {
+    cursor: not-allowed;
     opacity: 30%;
-  }
-  .min-experience-height {
-    min-height: var(--exp-min-height);
   }
 </style>
 
@@ -44,29 +33,44 @@ const { colSpan, rowSpan } = Astro.props;
   title="Professional Experience"
 >
   <div
-    class="flex flex-col justify-between h-full"
-    data-max-exp-index={allExperiences.length}
+    class="flex min-h-0 flex-1 flex-col"
+    data-experience-carousel
   >
-    <div class="flex flex-col gap-2 lg:h-[80%]">
-      <div class="relative">
-        {
-          allExperiences.map((experience, i) => (
-            <div class={`${i !== 0 ? "hide" : "show"}`} data-exp={i}>
-              <Experience experience={experience.data} />
-            </div>
-          ))
-        }
-      </div>
+    <div
+      class="min-h-0 max-h-[50vh] flex-1 overflow-y-auto overscroll-contain pr-2 lg:max-h-none"
+      data-experience-viewport
+    >
+      {
+        allExperiences.map((experience, index) => (
+          <section
+            data-experience={index}
+            aria-hidden={index === 0 ? "false" : "true"}
+            hidden={index !== 0}
+          >
+            <Experience experience={experience.data} />
+          </section>
+        ))
+      }
     </div>
-    <div class="flex justify-between py-10 lg:py-0">
-      <button class="left-chevron disabled-button" disabled>
+    <div class="flex shrink-0 justify-between py-4">
+      <button
+        type="button"
+        aria-label="Previous experience"
+        data-experience-nav="previous"
+        disabled
+      >
         <Icon name="lucide:chevron-left" size="24px" />
       </button>
-      <button class="right-chevron">
+      <button
+        type="button"
+        aria-label="Next experience"
+        data-experience-nav="next"
+        disabled={allExperiences.length <= 1}
+      >
         <Icon name="lucide:chevron-right" size="24px" />
       </button>
     </div>
-    <p class="text-sm font-light">
+    <p class="shrink-0 text-sm font-light">
       For more details, please check my <a
         href={RESOURCE_FILES.resume_en_us}
         target="_blank"
